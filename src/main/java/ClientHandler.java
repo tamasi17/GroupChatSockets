@@ -1,44 +1,84 @@
 import java.io.*;
 import java.net.Socket;
 import java.net.UnknownHostException;
+import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Manages the state of a single user on the server side.
+ * @author mati
+ */
 public class ClientHandler implements Runnable {
 
-    private final String host;
-    private final int port;
-    private final Scanner scanner;
+    private final Socket socket;
+    private final List<ClientHandler> clients;
+    private PrintWriter out;
+    private BufferedReader in;
 
-
-    public ClientHandler(String host, int port) {
-        this.host = host;
-        this.port = port;
-        this.scanner = new Scanner(System.in);
+    public ClientHandler(Socket socket, List<ClientHandler> clients) {
+        this.socket = socket;
+        this.clients = clients;
     }
 
     @Override
     public void run() {
 
+        try {
+            // Setup streams
+            in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            out = new PrintWriter(socket.getOutputStream(), true);
 
-        try (Socket socket = new Socket(host, port);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-             PrintWriter writer =
-                     new PrintWriter(
-                             new BufferedWriter(new OutputStreamWriter(socket.getOutputStream())), true)
-        ) {
+            // Ask for name (Protocol)
+            out.println("Welcome! Enter your name:");
+            String name = in.readLine();
 
-            String name = socket.getInetAddress().getHostAddress(); // default
-            System.out.println("Conectado al servidor.");
-            System.out.println("¿Cómo te llamas?");
-            name = scanner.nextLine();
-            System.out.println("Bienvenidx "+ name +". Para cerrar el chat, escribe: bye ");
-            System.out.println("----------------------------------------------");
+            System.out.println(name + " has joined the chat.");
+            broadcast("Server: " + name + " has joined!", this);
 
+            String message;
 
-        } catch (IOException ioe) {
-            System.err.println("Error in ClientHandler connecting to Server: " + ioe.getLocalizedMessage());
-            return;
+            // To keep reading from THIS client until they disconnect
+            while ((message = in.readLine()) != null) {
+                if (message.equalsIgnoreCase("bye")) break;
+
+                // Send this message to all but this client
+                broadcast(name + ": " + message, this);
+            }
+
+        } catch (IOException e) {
+            System.err.println("Error handling client: " + e.getMessage());
+        } finally {
+            // Cleanup on disconnect
+            closeEverything();
         }
-
     }
+
+    private void broadcast(String message, ClientHandler sender) {
+        for (ClientHandler client : clients) {
+            // Sends to everyone but this client
+            if (client != sender) {
+                client.sendMessage(message);
+            }
+        }
+    }
+
+    // Helper to send a message to this specific client
+    public void sendMessage(String message) {
+        if (out != null) out.println(message);
+    }
+
+    /**
+     * Method that closes all streams and sockets
+     */
+    private void closeEverything() {
+        try {
+            clients.remove(this); // Remove myself from the list
+            if (out != null) out.close();
+            if (in != null) in.close();
+            if (socket != null) socket.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
