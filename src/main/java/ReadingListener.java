@@ -6,10 +6,10 @@ import java.net.Socket;
 /**
  * A separate thread that constantly watches for incoming messages
  */
-class ServerListener implements Runnable {
+class ReadingListener implements Runnable {
     private Socket socket;
 
-    public ServerListener(Socket socket) {
+    public ReadingListener(Socket socket) {
         this.socket = socket;
     }
 
