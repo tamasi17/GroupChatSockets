@@ -1,8 +1,8 @@
+package client;
+
 import java.io.*;
 import java.net.Socket;
-import java.net.UnknownHostException;
 import java.util.List;
-import java.util.Scanner;
 
 /**
  * Manages the state of a single user on the server side.

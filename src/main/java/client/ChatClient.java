@@ -1,12 +1,13 @@
-import java.io.BufferedReader;
+package client;
+
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;
 
 /**
  * Connects to the server and spawns a background thread to listen for incoming chat messages
+ * Main thread is the one that writes
  * @author mati
  */
 public class ChatClient {
@@ -40,9 +41,12 @@ public class ChatClient {
                 String userInput = scanner.nextLine();
 
                 // Send to server
-                out.println(userInput);
+                if (!"".equalsIgnoreCase(userInput)) {
+                    out.println(userInput);
+                }
 
                 if ("bye".equalsIgnoreCase(userInput)) {
+                    out.println("[Disconnected from chat]");
                     break;
                 }
             }
