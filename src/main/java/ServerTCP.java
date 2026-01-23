@@ -1,15 +1,19 @@
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Clase que abre un servidor en el puerto indicado por parametro
+ * Class that manages connections and broadcasting.
  *
  * @author mati
  */
 public class ServerTCP {
 
     private static String[] args;
+
+    private static final List<ClientHandler> clientList = new ArrayList<>();
 
     static void main(String[] args) {
 
@@ -32,26 +36,24 @@ public class ServerTCP {
 
         System.out.println("Starting server on port " + args[0]);
 
-        while(true){
 
-            try (ServerSocket servidor = new ServerSocket(puerto);
+        try (ServerSocket servidor = new ServerSocket(puerto);
 
-                 Socket cliente = servidor.accept();
+        ) {
+            while (true) {
 
-            ){
-                 System.out.println("Cliente conectado desde " + cliente.getInetAddress().getHostAddress());
+                Socket cliente = servidor.accept();
+                System.out.println("Cliente conectado desde " + cliente.getInetAddress().getHostAddress());
 
-                 ClientHandler handler = new ClientHandler(cliente.getInetAddress().getHostAddress(), puerto);
+                ClientHandler handler = new ClientHandler(cliente, clientList);
 
-            } catch (IOException ioe){
-                System.err.println("Error en el servidor: "+ ioe.getLocalizedMessage());
+                clientList.add(handler);
+                new Thread(handler).start();
+
             }
-
-
+        } catch (IOException ioe) {
+            System.err.println("Error en el servidor: " + ioe.getLocalizedMessage());
         }
-
-
-
 
 
     }
