@@ -1,4 +1,4 @@
-package client;
+package org.mati.server;
 
 import java.io.*;
 import java.net.Socket;
@@ -33,6 +33,7 @@ public class ClientHandler implements Runnable {
             String name = in.readLine();
 
             System.out.println(name + " has joined the chat.");
+            out.println("Welcome "+ name +" !");
             broadcast("Server: " + name + " has joined!", this);
 
             String message;

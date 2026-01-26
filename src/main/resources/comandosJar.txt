@@ -1,0 +1,7 @@
+Server
+java -cp target/GroupChat-1.0-SNAPSHOT.jar org.mati.server.ServerTCP 5000
+
+Cliente
+java -jar target/GroupChat-1.0-SNAPSHOT.jar
+
+

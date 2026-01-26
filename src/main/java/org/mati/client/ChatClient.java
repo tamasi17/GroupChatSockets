@@ -1,4 +1,4 @@
-package client;
+package org.mati.client;
 
 import java.io.IOException;
 import java.io.PrintWriter;

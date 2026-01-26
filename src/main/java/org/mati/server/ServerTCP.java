@@ -1,6 +1,4 @@
-package server;
-
-import client.ClientHandler;
+package org.mati.server;
 
 import java.io.IOException;
 import java.net.ServerSocket;
