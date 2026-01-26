@@ -40,7 +40,7 @@ public class ChatClient {
                 // Wait for user to type something
                 String userInput = scanner.nextLine();
 
-                // Send to server
+                // If not empty, send to server
                 if (!"".equalsIgnoreCase(userInput)) {
                     out.println(userInput);
                 }

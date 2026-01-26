@@ -39,7 +39,10 @@ public class ClientHandler implements Runnable {
 
             // To keep reading from THIS client until they disconnect
             while ((message = in.readLine()) != null) {
-                if (message.equalsIgnoreCase("bye")) break;
+                if (message.equalsIgnoreCase("bye")){
+                    broadcast(name + " disconnected from the server.", this);
+                    break;
+                }
 
                 // Send this message to all but this client
                 broadcast(name + ": " + message, this);
