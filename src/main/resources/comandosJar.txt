@@ -5,3 +5,24 @@ Cliente
 java -jar target/GroupChat-1.0-SNAPSHOT.jar
 
 
+Para otros:
+
+
+Instrucciones para usar el Chat
+
+1. Descargar el archivo
+Guarda el archivo Chat.jar en una carpeta de fácil acceso.
+
+2. Abrir la consola
+Ve a la carpeta donde guardaste el archivo. Por ejemplo: cd Desktop
+
+3. Para iniciar el Servidor
+java -cp Chat.jar org.mati.server.ServerTCP 5000
+
+Se puede cambiar el 5000 por otro puerto en el servidor.
+Si pones otro, tu comando para abrir el chat cambiará.
+
+4. Para abrir el Chat
+Por defecto puerto 5000: java -jar Chat.jar
+
+Especificando puerto: java -jar Chat.jar localhost 6000
